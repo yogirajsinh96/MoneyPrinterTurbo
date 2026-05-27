@@ -899,7 +899,7 @@ with middle_panel:
             custom_bgm_file = st.text_input(
                 tr("Custom Background Music File"), key="custom_bgm_file_input"
             )
-            if custom_bgm_file and os.path.exists(custom_bgm_file):
+            if custom_bgm_file:
                 params.bgm_file = custom_bgm_file
                 # st.write(f":red[已选择自定义背景音乐]：**{custom_bgm_file}**")
         params.bgm_volume = st.selectbox(
@@ -977,6 +977,24 @@ with right_panel:
             params.stroke_color = st.color_picker(tr("Stroke Color"), "#000000")
         with stroke_cols[1]:
             params.stroke_width = st.slider(tr("Stroke Width"), 0.0, 10.0, 1.5)
+
+        saved_text_bg_color = config.ui.get("text_background_color", "transparent")
+        bg_transparent = st.checkbox(
+            tr("Transparent Background"),
+            value=(saved_text_bg_color == "transparent"),
+            key="subtitle_bg_transparent",
+        )
+        if bg_transparent:
+            params.text_background_color = "transparent"
+            config.ui["text_background_color"] = "transparent"
+        else:
+            fallback_color = saved_text_bg_color if saved_text_bg_color != "transparent" else "#000000"
+            bg_color = st.color_picker(tr("Subtitle Background Color"), fallback_color)
+            params.text_background_color = bg_color
+            config.ui["text_background_color"] = bg_color
+
+            params.text_background_color = bg_color
+            config.ui["text_background_color"] = bg_color
     with st.expander(tr("Click to show API Key management"), expanded=False):
         st.subheader(tr("Manage Pexels and Pixabay API Keys"))
 
