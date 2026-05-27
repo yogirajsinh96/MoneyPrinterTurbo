@@ -541,6 +541,8 @@ def generate_video(
         # 直接传给 TextClip 后出现不可预期的渲染结果。
         if isinstance(params.text_background_color, bool):
             return "#000000" if params.text_background_color else None
+        if params.text_background_color == "transparent":
+            return None
         return params.text_background_color
 
     def create_text_clip(subtitle_item):
